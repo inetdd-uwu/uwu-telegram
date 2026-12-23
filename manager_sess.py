@@ -1,14 +1,6 @@
 import os
+import shutil
 
-
-
-def new_sess():
-    dirsess = "session/"
-    sess = input("session >>> # ").strip().lower()
-    if (sess == ""):
-        sess = "default"
-
-    return dirsess + sess
 
 def info_sess():
     dirsession = "session"

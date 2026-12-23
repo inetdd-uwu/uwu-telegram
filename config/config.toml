@@ -1,0 +1,22 @@
+
+[proxy]
+mode = "none" #"activate"
+server = "socks5://127.0.0.1:9050"
+
+[firefox]
+socks_remote_dns = true
+
+[sessions]
+path = "session/test"
+
+[headless]
+mode = false
+
+[bind]
+exit = 'q'
+input = 'i'
+scrl_chat_up = 'w'
+scrl_chat_low = 's'
+scrl_chatlist_up = 'e'
+scrl_chatlist_low = 'd'
+sub = 'r'

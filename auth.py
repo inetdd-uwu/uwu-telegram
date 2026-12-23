@@ -3,6 +3,7 @@ import pwd
 from socket import timeout
 from playwright.sync_api import Page
 import sys
+from getpass import getpass
 
 def auth(page):
     page.wait_for_timeout(3000)
@@ -37,7 +38,7 @@ def auth(page):
     page.wait_for_timeout(3000)
 
     if(page.locator("input[type='password']").count() > 0):
-        pwd = input("Password >>> # ").strip()
+        pwd = getpass("Password >>> # ").strip()
         page.locator("input[type='password']").first.fill(pwd)
         page.keyboard.press("Enter")
 

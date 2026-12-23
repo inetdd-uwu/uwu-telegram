@@ -11,7 +11,7 @@ from uwu_kernel import CtrlHub
 
 
 class uwu_interface:
-    def __init__(self, page):
+    def __init__(self, page, cfg=None):
         self.page = page
         self.ctrlhub = CtrlHub(page)
 
@@ -22,10 +22,12 @@ class uwu_interface:
         self.width_konsole = 60
         self.height_konsole = 100
 
+        self.cfg = cfg or {}
+
     def konsole(self,text):
         lines = []
         lines.append("#" * self.width_konsole)
-        value=self.width_konsole -4
+        value=self.width_konsole - 4
         lines.append(f"{text:<{value}}")
         lines.append("#" * self.width_konsole)
         return lines
@@ -35,7 +37,7 @@ class uwu_interface:
         lines.append("#" * self.width_contact)
         contact = self.ctrlhub.get_chatlist()
         avline = self.height_contact - 2
-        value = self.width_contact -4
+        value = self.width_contact - 2
 
         for i in range(avline):
             if i < len(contact):
@@ -64,9 +66,9 @@ class uwu_interface:
 
          for i in range(avline):
              if(i < len(vis_lines)):
-                 lines.append(f"#{vis_lines[i]:<{self.width_chat - 4}} #")
+                 lines.append(f"#{vis_lines[i]:<{self.width_chat - 3}} ")
              else:
-                 lines.append(f"# {' ' * (self.width_chat - 4)} #")
+                 lines.append(f"# {' ' * (self.width_chat - 4)} ")
 
          lines.append("#" * self.width_chat)
          return lines
@@ -75,18 +77,16 @@ class uwu_interface:
 
 
     def render(self, stdscr):
+         self.ctrlhub.open_one_chat()
          curses.start_color()
          curses.init_pair(1, 212, curses.COLOR_BLACK)
          PINK=curses.color_pair(1)
 
          curses.curs_set(0)
-         #stdscr.nodelay(1)
          text=""
 
          while True:
              stdscr.clear()
-
-
              h, w = stdscr.getmaxyx()
              self.width_contact = max(20, int(w * 0.25))
              self.width_chat = w - self.width_contact
@@ -119,16 +119,16 @@ class uwu_interface:
 
              key = stdscr.getch()
 
-             if (key == ord('q')): break
+             if (key == ord(self.cfg["bind"]["exit"])): break
 
 
-             self.ctrlhub.scroll_chatlist(key)
+             self.ctrlhub.scroll_chatlist(key,self.cfg)
 
-             self.ctrlhub.scroll_chat(key)
+             self.ctrlhub.scroll_chat(key,self.cfg)
 
-             self.ctrlhub.subb(key)
+             self.ctrlhub.subb(key, self.cfg)
 
-             if(key == ord('i')):
+             if(key == ord(self.cfg["bind"]["input"])):
                  stdscr.refresh()
                  text=self.ctrlhub.inputs(stdscr,bott_y+1,0)
                  if(text):
